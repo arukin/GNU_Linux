@@ -1,4 +1,4 @@
-# Работа с mdadm
+# Работа #6
 
 ###  Задание:
 
@@ -19,52 +19,7 @@ arukin@UBS:~$ sudo -i
 root@UBS:~#
 root@UBS:~#
 root@UBS:~# fdisk -l
-Disk /dev/sda: 25 GiB, 26843545600 bytes, 52428800 sectors
-Disk model: VBOX HARDDISK
-Units: sectors of 1 * 512 = 512 bytes
-Sector size (logical/physical): 512 bytes / 512 bytes
-I/O size (minimum/optimal): 512 bytes / 512 bytes
-Disklabel type: gpt
-Disk identifier: 933A0A22-AC8C-454A-A4B8-31C8BF239E91
-
-Device     Start      End  Sectors Size Type
-/dev/sda1   2048     4095     2048   1M BIOS boot
-/dev/sda2   4096 52426751 52422656  25G Linux filesystem
-
-
-Disk /dev/sdb: 1 GiB, 1073741824 bytes, 2097152 sectors
-Disk model: VBOX HARDDISK
-Units: sectors of 1 * 512 = 512 bytes
-Sector size (logical/physical): 512 bytes / 512 bytes
-I/O size (minimum/optimal): 512 bytes / 512 bytes
-
-
-Disk /dev/sdc: 1 GiB, 1073741824 bytes, 2097152 sectors
-Disk model: VBOX HARDDISK
-Units: sectors of 1 * 512 = 512 bytes
-Sector size (logical/physical): 512 bytes / 512 bytes
-I/O size (minimum/optimal): 512 bytes / 512 bytes
-
-
-Disk /dev/sdd: 1 GiB, 1073741824 bytes, 2097152 sectors
-Disk model: VBOX HARDDISK
-Units: sectors of 1 * 512 = 512 bytes
-Sector size (logical/physical): 512 bytes / 512 bytes
-I/O size (minimum/optimal): 512 bytes / 512 bytes
-
-
-Disk /dev/sde: 1 GiB, 1073741824 bytes, 2097152 sectors
-Disk model: VBOX HARDDISK
-Units: sectors of 1 * 512 = 512 bytes
-Sector size (logical/physical): 512 bytes / 512 bytes
-I/O size (minimum/optimal): 512 bytes / 512 bytes
-
-
-Disk /dev/sdf: 1 GiB, 1073741824 bytes, 2097152 sectors
-Disk model: VBOX HARDDISK
-Units: sectors of 1 * 512 = 512 bytes
-Sector size (logical/physical): 512 bytes / 512 bytes
-I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disk /dev/
 
 ```
 
@@ -119,22 +74,6 @@ root@UBS:~# mdadm -D /dev/md0
     Active Devices : 4
    Working Devices : 4
     Failed Devices : 0
-     Spare Devices : 0
-
-            Layout : near=2
-        Chunk Size : 512K
-
-Consistency Policy : resync
-
-              Name : UBS:0  (local to host UBS)
-              UUID : cc513b0a:bd51aeae:4192a97c:0236b539
-            Events : 17
-
-    Number   Major   Minor   RaidDevice State
-       0       8       16        0      active sync set-A   /dev/sdb
-       1       8       32        1      active sync set-B   /dev/sdc
-       2       8       48        2      active sync set-A   /dev/sdd
-       3       8       64        3      active sync set-B   /dev/sde
 
 ```
 5. Все получилось. Вернемся в реальность и сломаем один из дисков, а после посмотрим к чему это привело.
